@@ -1,0 +1,10 @@
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/vendor/bundle
+/config/master.key
+/config/*.key
+.env*
+/coverage
+.DS_Store

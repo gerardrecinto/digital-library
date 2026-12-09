@@ -1,0 +1,41 @@
+<% content_for :title, (@q.present? ? "#{@q} - Digital Library" : "Digital Library") %>
+<main>
+  <aside aria-label="Refine results">
+    <% @facets.each do |name, values| %>
+      <% next if values.empty? %>
+      <h2><%= facet_label(name) %></h2>
+      <ul>
+        <% values.each do |v| %>
+          <% on = selected?(@filters, name, v[:value]) %>
+          <li>
+            <a href="<%= catalog_path(toggled_params(@q, @filters, name, v[:value])) %>" <%= 'aria-current="true"'.html_safe if on %> class="<%= 'selected' if on %>">
+              <%= on ? "Remove: " : "" %><%= facet_value_label(name, v[:value]) %></a>
+            <span class="count">(<%= v[:count] %>)</span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </aside>
+
+  <section id="content" aria-live="polite">
+    <p><strong><%= pluralize(@total, "result") %></strong><%= " for “#{@q}”" if @q.present? %></p>
+    <% if @works.empty? %>
+      <p>No works match. Remove a filter or try fewer words.</p>
+    <% end %>
+    <% @works.each do |w| %>
+      <article class="result">
+        <h3><%= link_to w.title, work_path(w) %></h3>
+        <div class="meta">
+          <%= [ w.creators.join("; ").presence, w.year, w.resource_type, w.collection&.name ].compact.join(" · ") %>
+        </div>
+      </article>
+    <% end %>
+    <% if @pages > 1 %>
+      <nav class="pager" aria-label="Pages">
+        <% if @page > 1 %><%= link_to "Previous", catalog_path(params.permit(:q, f: {}).to_h.merge("page" => @page - 1)) %><% end %>
+        <span>Page <%= @page %> of <%= @pages %></span>
+        <% if @page < @pages %><%= link_to "Next", catalog_path(params.permit(:q, f: {}).to_h.merge("page" => @page + 1)) %><% end %>
+      </nav>
+    <% end %>
+  </section>
+</main>

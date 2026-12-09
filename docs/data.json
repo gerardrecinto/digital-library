@@ -1,0 +1,1059 @@
+{
+  "generated_from": "bin/rails db:seed legacy:import legacy:verify",
+  "report": {
+    "source_rows": 56,
+    "migrated": 53,
+    "created": 0,
+    "updated": 53,
+    "rejected": [
+      {
+        "legacy_id": "4",
+        "item_no": "SDL-0004",
+        "reason": "title is blank"
+      },
+      {
+        "legacy_id": "10",
+        "item_no": "SDL-0010",
+        "reason": "unknown type code \"XYZ\""
+      },
+      {
+        "legacy_id": "42",
+        "item_no": "SDL-0042",
+        "reason": "Identifier has already been taken"
+      }
+    ],
+    "warnings": [
+      {
+        "legacy_id": "16",
+        "warning": "date \"undated\" has no usable year"
+      },
+      {
+        "legacy_id": "21",
+        "warning": "file checksum \"NOT-A-HASH\" is not a valid md5, dropped"
+      },
+      {
+        "legacy_id": "34",
+        "warning": "rights code \"??\" not recognised"
+      }
+    ],
+    "accounted_for": true
+  },
+  "checks": [
+    {
+      "name": "every source row is migrated or listed as rejected",
+      "ok": true
+    },
+    {
+      "name": "no migrated work without a source row",
+      "ok": true
+    },
+    {
+      "name": "every work matches its import digest",
+      "ok": true
+    },
+    {
+      "name": "no duplicate identifiers",
+      "ok": true
+    },
+    {
+      "name": "row counts agree (source = works + rejected)",
+      "ok": true
+    }
+  ],
+  "works": [
+    {
+      "identifier": "SDL-0001",
+      "title": "Chart of Mission Bay",
+      "creators": [
+        "Alvarez, Rosa"
+      ],
+      "subjects": [
+        "surveying",
+        "harbors"
+      ],
+      "year": 1936,
+      "resource_type": "Map",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "ce8ed46baae8deb5569296f1319f44b8",
+      "content_digest": "857a52ebd38c571d32096d854ac55d27233d65e719036b81035f46835ee47c5c",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "1"
+    },
+    {
+      "identifier": "SDL-0002",
+      "title": "Survey of Sweetwater Marsh",
+      "creators": [
+        "Nguyen, Thanh"
+      ],
+      "subjects": [
+        "harbors",
+        "railways"
+      ],
+      "year": 1897,
+      "resource_type": "Map",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "d843e3622c0b05483e416cdbec6ca8e0",
+      "content_digest": "c7bc5b60a52ffdf6704407bd4bb6bd39dc9f3b0dabe456689bb00ceacb91d443",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "2"
+    },
+    {
+      "identifier": "SDL-0003",
+      "title": "Survey of Coronado",
+      "creators": [
+        "Tanaka, Emi"
+      ],
+      "subjects": [
+        "land use",
+        "railways"
+      ],
+      "year": 1908,
+      "resource_type": "Map",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "35492ce0505bba1422d231e0a755bf5b",
+      "content_digest": "8ec49dad601b0718348d01f7d7fa03799e9ac537eeeda320ad38c6b43d56145b",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "3"
+    },
+    {
+      "identifier": "SDL-0005",
+      "title": "Railway map of Barrio Logan",
+      "creators": [
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "land use",
+        "surveying",
+        "harbors"
+      ],
+      "year": 1991,
+      "resource_type": "Map",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "813fe6aefcaee845ab7fbdafc11590f6",
+      "content_digest": "91b9696a5eb1f7389ad15f2ca9cce7edfd28eada573720cffccc978910fff2c3",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "5"
+    },
+    {
+      "identifier": "SDL-0006",
+      "title": "Railway map of Barrio Logan",
+      "creators": [
+        "Whitfield, Arthur",
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "harbors",
+        "railways"
+      ],
+      "year": 1911,
+      "resource_type": "Map",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "ae657e249db1160421da16276f2a3861",
+      "content_digest": "5bcb50db4f43206321f2a83678ef8b98c5c24e82b14932c65ed6cf857006b203",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "6"
+    },
+    {
+      "identifier": "SDL-0007",
+      "title": "Survey of the Embarcadero",
+      "creators": [
+        "Haddad, Layla",
+        "Santos, Marisol"
+      ],
+      "subjects": [
+        "land use",
+        "railways",
+        "surveying"
+      ],
+      "year": 1992,
+      "resource_type": "Map",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "2b6f94eff101bf567464f0295b8ea123",
+      "content_digest": "0c1c1dd4931d7dd748d4466786d433838744adf211699ecee432a8d16eaafbe9",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "7"
+    },
+    {
+      "identifier": "SDL-0008",
+      "title": "Railway map of the Embarcadero",
+      "creators": [
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "land use",
+        "railways",
+        "surveying"
+      ],
+      "year": 1934,
+      "resource_type": "Map",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "a2546ab88cc426ad1290758d8d31ff3e",
+      "content_digest": "053f40299c1329ce955359e383bcd7b246c255f6edf1f6f507d61e9784696de9",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "8"
+    },
+    {
+      "identifier": "SDL-0009",
+      "title": "Survey of Otay Mesa",
+      "creators": [
+        "Lindqvist, Maja"
+      ],
+      "subjects": [
+        "coastlines",
+        "surveying",
+        "railways"
+      ],
+      "year": 1940,
+      "resource_type": "Map",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "7e456cbfe7e34f5186476fe7b9cb1393",
+      "content_digest": "f572216ac63836987f30b16ae9cb00b2e7c574167d89ba84a271199afbb6bf81",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "9"
+    },
+    {
+      "identifier": "SDL-0011",
+      "title": "Survey of Mission Bay",
+      "creators": [
+        "Lindqvist, Maja"
+      ],
+      "subjects": [
+        "harbors",
+        "railways"
+      ],
+      "year": 1965,
+      "resource_type": "Map",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "0897a31fd777857d9af53d69c4f9eec2",
+      "content_digest": "d6f1c198ffe09d33f86fd0e0c0579c6aaf07430d048fbbf50921a737212ce7b9",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "11"
+    },
+    {
+      "identifier": "SDL-0012",
+      "title": "Plat map of Sweetwater Marsh",
+      "creators": [
+        "Santos, Marisol",
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "surveying",
+        "harbors"
+      ],
+      "year": 1948,
+      "resource_type": "Map",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "1177134e533b4db672ac8bc667d138a8",
+      "content_digest": "b2b88aabb1eccd94cd67dc0a9a3ee7e56ba5ad7c7e4701548af50b5bc1c43617",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "12"
+    },
+    {
+      "identifier": "SDL-0013",
+      "title": "Railway map of the Embarcadero",
+      "creators": [
+        "Kim, Jae-won"
+      ],
+      "subjects": [
+        "coastlines",
+        "harbors"
+      ],
+      "year": 1916,
+      "resource_type": "Map",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "18455e1298583a74ecd1d8c3535671ed",
+      "content_digest": "82a1b7c01b8470dbbdb29f53067b540a73fe11c20723de2c88e8d3bdd62626f2",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "13"
+    },
+    {
+      "identifier": "SDL-0014",
+      "title": "Survey of the Embarcadero",
+      "creators": [
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "surveying",
+        "harbors"
+      ],
+      "year": 1936,
+      "resource_type": "Map",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "4a092ae9b93c856e1f18dc3410b6a733",
+      "content_digest": "9b7f00bed088b0f56ea1b63771677d2517a97c23ae0642ec77c636125d8f7c10",
+      "collection": "Sunbelt Maps",
+      "legacy_id": "14"
+    },
+    {
+      "identifier": "SDL-0015",
+      "title": "Dock workers near La Jolla Cove",
+      "creators": [
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "waterfront",
+        "ships",
+        "portraits"
+      ],
+      "year": 1952,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "ec774b9b45b332bcc2ee8bc4f30650c5",
+      "content_digest": "b682fe8cfe11bf6167800bf52a1c3562b7bbe708ec0e005af25c90a152b2472f",
+      "collection": "Harbor Photographs",
+      "legacy_id": "15"
+    },
+    {
+      "identifier": "SDL-0016",
+      "title": "Fishing boats at Mission Bay",
+      "creators": [
+        "Santos, Marisol"
+      ],
+      "subjects": [
+        "waterfront",
+        "docks",
+        "fishing"
+      ],
+      "year": null,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "5955dbb3d3ae81b63f2eb94771a3dadf",
+      "content_digest": "3c178724cee0cd04f8cbdbe3379fec0f2b7fc0f25c79a83240cd3c4f2f254282",
+      "collection": "Harbor Photographs",
+      "legacy_id": "16"
+    },
+    {
+      "identifier": "SDL-0017",
+      "title": "Fishing boats at Ocean Beach",
+      "creators": [
+        "Nguyen, Thanh"
+      ],
+      "subjects": [
+        "portraits",
+        "fishing",
+        "ships"
+      ],
+      "year": 1935,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "a802e5aa9be0e5fb2c29341368d8aa51",
+      "content_digest": "5735a6429657aa68d387b155ab2b728acefa9e17427a10bee9dc8a6364eefff0",
+      "collection": "Harbor Photographs",
+      "legacy_id": "17"
+    },
+    {
+      "identifier": "SDL-0018",
+      "title": "Dock workers near Coronado",
+      "creators": [
+        "Lindqvist, Maja"
+      ],
+      "subjects": [
+        "portraits",
+        "waterfront"
+      ],
+      "year": 1935,
+      "resource_type": "Image",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "43631cc81f6231199c63307ac0c7198e",
+      "content_digest": "15a5a62d93fd9bddc9b03877f92c9faf4e792d66f09b5cf7b41c1e1d735b3a9d",
+      "collection": "Harbor Photographs",
+      "legacy_id": "18"
+    },
+    {
+      "identifier": "SDL-0019",
+      "title": "Cannery on Coronado",
+      "creators": [
+        "Haddad, Layla",
+        "Santos, Marisol"
+      ],
+      "subjects": [
+        "fishing",
+        "portraits",
+        "ships"
+      ],
+      "year": 1918,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "5863f4fbb7687cf27200e551d6f9f987",
+      "content_digest": "8d6a6e8902273b8fe2014be188762125e8a786b935de3feb114ea733d299605f",
+      "collection": "Harbor Photographs",
+      "legacy_id": "19"
+    },
+    {
+      "identifier": "SDL-0020",
+      "title": "Cannery on Coronado",
+      "creators": [
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "waterfront",
+        "fishing"
+      ],
+      "year": 1992,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "5bd0e8c1d5ba305979ed3310f929fb0d",
+      "content_digest": "7b0db9d4a7d9fb75b064c436b42a94b031e69cdb2b50fd82b6d18ea1b25576e1",
+      "collection": "Harbor Photographs",
+      "legacy_id": "20"
+    },
+    {
+      "identifier": "SDL-0021",
+      "title": "Ferry landing at Mission Bay",
+      "creators": [
+        "Santos, Marisol"
+      ],
+      "subjects": [
+        "waterfront",
+        "portraits"
+      ],
+      "year": 1941,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": null,
+      "content_digest": "81885c62dbb1aecadf6cb69711945aa19097b99ceee1915fca8c0937674bd5c2",
+      "collection": "Harbor Photographs",
+      "legacy_id": "21"
+    },
+    {
+      "identifier": "SDL-0022",
+      "title": "Fishing boats at Mission Bay",
+      "creators": [
+        "Whitfield, Arthur",
+        "Okafor, Chidi"
+      ],
+      "subjects": [
+        "fishing",
+        "docks",
+        "portraits"
+      ],
+      "year": 1960,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "1b8cc2522c3ee72058ae3b5879943ec6",
+      "content_digest": "c0ce29d3d2acf6aa7a44971ab461416b8f4b1610658abe8577c2630f0e8c883f",
+      "collection": "Harbor Photographs",
+      "legacy_id": "22"
+    },
+    {
+      "identifier": "SDL-0023",
+      "title": "Dock workers near Sweetwater Marsh",
+      "creators": [
+        "Lindqvist, Maja"
+      ],
+      "subjects": [
+        "fishing",
+        "docks"
+      ],
+      "year": 1927,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "62c5192ec5fa8b4c86907ad5937e9422",
+      "content_digest": "a43554753ad80c7601d3d853c91683152f4b7402bbafe994aca150b78e274ef4",
+      "collection": "Harbor Photographs",
+      "legacy_id": "23"
+    },
+    {
+      "identifier": "SDL-0024",
+      "title": "Ferry landing at Mission Bay",
+      "creators": [
+        "Santos, Marisol"
+      ],
+      "subjects": [
+        "portraits",
+        "waterfront",
+        "fishing"
+      ],
+      "year": 1906,
+      "resource_type": "Image",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "3256ba345dbf487f526b31ae44072b09",
+      "content_digest": "1daae71dc727bb9a724f8e6b606cf496115b477146b9d1802b60e1878d2a4d2b",
+      "collection": "Harbor Photographs",
+      "legacy_id": "24"
+    },
+    {
+      "identifier": "SDL-0025",
+      "title": "Dock workers near National City",
+      "creators": [
+        "Okafor, Chidi"
+      ],
+      "subjects": [
+        "docks",
+        "waterfront"
+      ],
+      "year": 1969,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "fff45ce6a71cc37981fa9b5d050903f3",
+      "content_digest": "582c9f3de6af17b157ad7ae81d8934cc1b98867b9d2104e84ce0aa2242edeb25",
+      "collection": "Harbor Photographs",
+      "legacy_id": "25"
+    },
+    {
+      "identifier": "SDL-0026",
+      "title": "Ferry landing at the Embarcadero",
+      "creators": [
+        "Alvarez, Rosa",
+        "Lindqvist, Maja"
+      ],
+      "subjects": [
+        "fishing",
+        "ships"
+      ],
+      "year": 1988,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "46c4a9bfb48787018fe73b4a39076db2",
+      "content_digest": "f1991cb11a9c3cc6d6121fc3f288157a8899a205b695f8f457eac2c6a1d4bd68",
+      "collection": "Harbor Photographs",
+      "legacy_id": "26"
+    },
+    {
+      "identifier": "SDL-0027",
+      "title": "Fishing boats at Otay Mesa",
+      "creators": [
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "fishing",
+        "waterfront"
+      ],
+      "year": 1955,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "0af29c6968303d2472f139f9298ea297",
+      "content_digest": "8ab09bc23fb863193b801d7d7912cce09df4f773437f102ab2f03fba027c4fcb",
+      "collection": "Harbor Photographs",
+      "legacy_id": "27"
+    },
+    {
+      "identifier": "SDL-0028",
+      "title": "Dock workers near Otay Mesa",
+      "creators": [
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "waterfront",
+        "portraits"
+      ],
+      "year": 1930,
+      "resource_type": "Image",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "f1bafeb3f9cb6c50490a462f96d4ce6f",
+      "content_digest": "a54d95fb16f49350bac3c2a67741033a725fae0f15df1d8c2342a88ea126b5d7",
+      "collection": "Harbor Photographs",
+      "legacy_id": "28"
+    },
+    {
+      "identifier": "SDL-0029",
+      "title": "Observations of La Jolla Cove",
+      "creators": [
+        "Okafor, Chidi"
+      ],
+      "subjects": [
+        "tide pools",
+        "birds",
+        "botany"
+      ],
+      "year": 1949,
+      "resource_type": "Text",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "4f0eff3bbcad4caccce218d9dc6486a1",
+      "content_digest": "e50d762f7f04962d2719d8b08be3aad6cae0937e8a57c62b21e0d42575143253",
+      "collection": "Field Notebooks",
+      "legacy_id": "29"
+    },
+    {
+      "identifier": "SDL-0030",
+      "title": "Observations of Coronado",
+      "creators": [
+        "Kim, Jae-won"
+      ],
+      "subjects": [
+        "birds",
+        "weather",
+        "botany"
+      ],
+      "year": 1935,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "1980351defb2d90e40fb25d8dd6430d6",
+      "content_digest": "1f5642bd69023362b80f4f2e1190f6238b3bf936fa7a628cfd5e1216c6eb80a2",
+      "collection": "Field Notebooks",
+      "legacy_id": "30"
+    },
+    {
+      "identifier": "SDL-0031",
+      "title": "Field log: Ocean Beach",
+      "creators": [
+        "Whitfield, Arthur"
+      ],
+      "subjects": [
+        "weather",
+        "birds"
+      ],
+      "year": 1956,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "4cfd3aeab4e7b7f796b9e847f69d85fd",
+      "content_digest": "4696b8da107fc2cf2b9f8aab2419c540feb8caf44474465418c0a9cf4e6e3c05",
+      "collection": "Field Notebooks",
+      "legacy_id": "31"
+    },
+    {
+      "identifier": "SDL-0032",
+      "title": "Observations of the Embarcadero",
+      "creators": [
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "botany",
+        "tide pools",
+        "weather"
+      ],
+      "year": 1986,
+      "resource_type": "Text",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "a4802f45206c817e628a977d118a8c22",
+      "content_digest": "f049d61a181a876cf8279ea6b696757c23ffe820f7b53d626e9eb7a417ccb6e7",
+      "collection": "Field Notebooks",
+      "legacy_id": "32"
+    },
+    {
+      "identifier": "SDL-0033",
+      "title": "Observations of Ocean Beach",
+      "creators": [
+        "Haddad, Layla",
+        "Whitfield, Arthur"
+      ],
+      "subjects": [
+        "botany",
+        "birds",
+        "fieldwork"
+      ],
+      "year": 1992,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "caef8b64106c345c55dd019f54fc6e59",
+      "content_digest": "d18e09e85d2e3511bad1ab16cb40805893c1db9d7268076b593bcff751f265bb",
+      "collection": "Field Notebooks",
+      "legacy_id": "33"
+    },
+    {
+      "identifier": "SDL-0034",
+      "title": "Notes on the Embarcadero",
+      "creators": [
+        "Nguyen, Thanh"
+      ],
+      "subjects": [
+        "botany",
+        "birds"
+      ],
+      "year": 1905,
+      "resource_type": "Text",
+      "rights": null,
+      "file_checksum": "091ccfd2613e383d2d3a9d058673ffee",
+      "content_digest": "0eba2c3fc2917fc9e305374fdf57c677a3773c9c1f06f63951d414e57be3f0bc",
+      "collection": "Field Notebooks",
+      "legacy_id": "34"
+    },
+    {
+      "identifier": "SDL-0035",
+      "title": "Field log: National City",
+      "creators": [
+        "Alvarez, Rosa"
+      ],
+      "subjects": [
+        "botany",
+        "tide pools"
+      ],
+      "year": 1923,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "888d38b904463676e2a7c59ef1714aba",
+      "content_digest": "90c76fc9ed5aa0f720af84ad116a3a386b45b5d835fd342057d557e8f7a421b6",
+      "collection": "Field Notebooks",
+      "legacy_id": "35"
+    },
+    {
+      "identifier": "SDL-0036",
+      "title": "Field log: Ocean Beach",
+      "creators": [
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "fieldwork",
+        "tide pools",
+        "weather"
+      ],
+      "year": 1934,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "dfb408d9be72c21555e107615dfd64f4",
+      "content_digest": "7eb817845a4ddf6960f91f475bb6b989e1cb0c1bff140e7e35b7579e424f78b8",
+      "collection": "Field Notebooks",
+      "legacy_id": "36"
+    },
+    {
+      "identifier": "SDL-0037",
+      "title": "Notes on Ocean Beach",
+      "creators": [
+        "Lindqvist, Maja",
+        "Tanaka, Emi"
+      ],
+      "subjects": [
+        "tide pools",
+        "weather",
+        "botany"
+      ],
+      "year": 1974,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "d01fa3f97abd96e26cd0ee2b77fb6ed3",
+      "content_digest": "c85391549d8597a5ed9cec50f902293f3af261ab0d6b5ddb8cdda80fdac9d238",
+      "collection": "Field Notebooks",
+      "legacy_id": "37"
+    },
+    {
+      "identifier": "SDL-0038",
+      "title": "Observations of Coronado",
+      "creators": [
+        "Lindqvist, Maja"
+      ],
+      "subjects": [
+        "weather",
+        "birds"
+      ],
+      "year": 1896,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "c35a6a915a111a2965fe0ccad60d16d1",
+      "content_digest": "e21a741ce527c3ceb241960db6133e5cce978342fa3ace3e13f559ea4d15e45f",
+      "collection": "Field Notebooks",
+      "legacy_id": "38"
+    },
+    {
+      "identifier": "SDL-0039",
+      "title": "Transect record, Mission Bay",
+      "creators": [
+        "Nguyen, Thanh"
+      ],
+      "subjects": [
+        "fieldwork",
+        "birds",
+        "weather"
+      ],
+      "year": 1921,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "47331e543b949cc8d9496c28fdfe2136",
+      "content_digest": "4fad4a6e00d434f6711825d94f457a1179f2bed8ca9a0ca46e3afde31436d11e",
+      "collection": "Field Notebooks",
+      "legacy_id": "39"
+    },
+    {
+      "identifier": "SDL-0040",
+      "title": "Observations of La Jolla Cove",
+      "creators": [
+        "Alvarez, Rosa"
+      ],
+      "subjects": [
+        "birds",
+        "fieldwork",
+        "weather"
+      ],
+      "year": 1931,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "d11dc172af10bd70ec3987d7c22f7d63",
+      "content_digest": "9416cb2403b72255cca44d1a204e855c4b97d5411af4c8b95daeabf355d6c2f7",
+      "collection": "Field Notebooks",
+      "legacy_id": "40"
+    },
+    {
+      "identifier": "SDL-0042",
+      "title": "Field log: Mission Bay",
+      "creators": [
+        "Santos, Marisol"
+      ],
+      "subjects": [
+        "botany",
+        "weather",
+        "tide pools"
+      ],
+      "year": 1954,
+      "resource_type": "Text",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "5878ec117b7663c5e76e71c1fe59f24f",
+      "content_digest": "83ecb888da62315f4f2b750e30162281f6dc5f317d4c253d87f8726decb52199",
+      "collection": "Field Notebooks",
+      "legacy_id": "41"
+    },
+    {
+      "identifier": "SDL-0043",
+      "title": "Community recollections: Barrio Logan",
+      "creators": [
+        "Whitfield, Arthur",
+        "Okafor, Chidi"
+      ],
+      "subjects": [
+        "family",
+        "shipbuilding",
+        "immigration"
+      ],
+      "year": 1995,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "1759c4715b9a7f2d12829f396d05edcd",
+      "content_digest": "d0f09550bffe230956ba297a71294f2a837ed62d9bc9f9f96ebade3f41e412bf",
+      "collection": "Oral Histories",
+      "legacy_id": "43"
+    },
+    {
+      "identifier": "SDL-0044",
+      "title": "Recollections of the Embarcadero",
+      "creators": [
+        "Alvarez, Rosa"
+      ],
+      "subjects": [
+        "neighborhoods",
+        "immigration"
+      ],
+      "year": 1938,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "cb628a76e96f3d131f73d974a3bc0eda",
+      "content_digest": "30ee15af333952bbed491e6f7c6cf9e223c051ea9c6335861720e20f27bc2ec1",
+      "collection": "Oral Histories",
+      "legacy_id": "44"
+    },
+    {
+      "identifier": "SDL-0045",
+      "title": "Café on the Embarcadero, “the old pier”",
+      "creators": [
+        "Alvarez, Rosa"
+      ],
+      "subjects": [
+        "immigration",
+        "family",
+        "neighborhoods"
+      ],
+      "year": 1957,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "86b8608a43fcb7f432ab5ea6645dba8d",
+      "content_digest": "503186396a6e86aec2ee36cec920754a842554d2bc215479af8bc0a0231aba3a",
+      "collection": "Oral Histories",
+      "legacy_id": "45"
+    },
+    {
+      "identifier": "SDL-0046",
+      "title": "Interview with a former worker on Coronado",
+      "creators": [
+        "Lindqvist, Maja",
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "labor",
+        "family",
+        "immigration"
+      ],
+      "year": 1951,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "6d4efa7fd57d640d0aef0c44df612a79",
+      "content_digest": "2e07082d998d422e994ec9fb73abe7e90e5f074e99fceafe1f764f6986e9fef1",
+      "collection": "Oral Histories",
+      "legacy_id": "46"
+    },
+    {
+      "identifier": "SDL-0047",
+      "title": "Recollections of Barrio Logan",
+      "creators": [
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "immigration",
+        "labor"
+      ],
+      "year": 1897,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "b955c15e7c8bd6461d25c0a8c28deaf1",
+      "content_digest": "04cd8520f7a298c12f4f302a7679372d49c4cf1ba97ce85240803ce810944501",
+      "collection": "Oral Histories",
+      "legacy_id": "47"
+    },
+    {
+      "identifier": "SDL-0048",
+      "title": "Community recollections: La Jolla Cove",
+      "creators": [
+        "Tanaka, Emi",
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "labor",
+        "family",
+        "immigration"
+      ],
+      "year": 1960,
+      "resource_type": "Audio",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "3cb2c8c7390ad1651397a5e0ee8d5401",
+      "content_digest": "168faa70fffa760e9a22945c7305f2e28911179a1a04c11be80e6252ccfbf82c",
+      "collection": "Oral Histories",
+      "legacy_id": "48"
+    },
+    {
+      "identifier": "SDL-0049",
+      "title": "Interview about La Jolla Cove",
+      "creators": [
+        "Nguyen, Thanh"
+      ],
+      "subjects": [
+        "neighborhoods",
+        "labor",
+        "immigration"
+      ],
+      "year": 1916,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "be55288dc4278d05ece18c56522f680b",
+      "content_digest": "04e57d3591d925006e257014b08b071742b759bcd7daac89c810f8a84b553d0a",
+      "collection": "Oral Histories",
+      "legacy_id": "49"
+    },
+    {
+      "identifier": "SDL-0050",
+      "title": "Interview with a former worker on Barrio Logan",
+      "creators": [
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "immigration",
+        "neighborhoods",
+        "family"
+      ],
+      "year": 1953,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "07083a94464f9914cbf575acb4949975",
+      "content_digest": "3cbb5b8184b940375ff1fe0d0208b045ddddbcbb09b3aafdf95d6a914fe7e55f",
+      "collection": "Oral Histories",
+      "legacy_id": "50"
+    },
+    {
+      "identifier": "SDL-0051",
+      "title": "Interview about Otay Mesa",
+      "creators": [
+        "Whitfield, Arthur",
+        "Kim, Jae-won"
+      ],
+      "subjects": [
+        "shipbuilding",
+        "labor",
+        "family"
+      ],
+      "year": 1938,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "c8437d0dd05b92b0675d8fd5f66257bc",
+      "content_digest": "8fc400f76549251acd738ebc186e27bc7c79d57429bffe1c2c6d1f98dce83c77",
+      "collection": null,
+      "legacy_id": "51"
+    },
+    {
+      "identifier": "SDL-0052",
+      "title": "Interview with a former worker on Barrio Logan",
+      "creators": [
+        "Nguyen, Thanh"
+      ],
+      "subjects": [
+        "immigration",
+        "neighborhoods"
+      ],
+      "year": 1922,
+      "resource_type": "Audio",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "f6bd1cd663e251ca7056d79982ac98aa",
+      "content_digest": "6f56289e57d5f3f06401d9b690c151a7fc833f85f1259dc4b19290d3ea861b6f",
+      "collection": "Oral Histories",
+      "legacy_id": "52"
+    },
+    {
+      "identifier": "SDL-0053",
+      "title": "Interview about Barrio Logan",
+      "creators": [
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "neighborhoods",
+        "immigration"
+      ],
+      "year": 1896,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+      "file_checksum": "b740cff9629db47337589c2a855dee32",
+      "content_digest": "7d0c028677a4453265dc4993fdcc4e3d519b151b3c2adeba06cb7cbc2c62b1f1",
+      "collection": "Oral Histories",
+      "legacy_id": "53"
+    },
+    {
+      "identifier": "SDL-0054",
+      "title": "Community recollections: Ocean Beach",
+      "creators": [
+        "Lindqvist, Maja"
+      ],
+      "subjects": [
+        "labor",
+        "immigration",
+        "neighborhoods"
+      ],
+      "year": 1941,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "735861ee4b2673a256e3a3b0f360f04e",
+      "content_digest": "b0336fed8a2a7175954a8573fcb464b6a1e06f8b1831dd7d19aa92b23b1314c9",
+      "collection": "Oral Histories",
+      "legacy_id": "54"
+    },
+    {
+      "identifier": "SDL-0055",
+      "title": "Interview about Sweetwater Marsh",
+      "creators": [
+        "Haddad, Layla"
+      ],
+      "subjects": [
+        "neighborhoods",
+        "labor"
+      ],
+      "year": 1896,
+      "resource_type": "Audio",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "file_checksum": "5b9569ed1f58ebeb2ef704a8f3243ecc",
+      "content_digest": "d8ab9dc243faca19f0699ff24c214f6aba8960626cbc7473eec74d51be8b841b",
+      "collection": "Oral Histories",
+      "legacy_id": "55"
+    },
+    {
+      "identifier": "SDL-0056",
+      "title": "Community recollections: Barrio Logan",
+      "creators": [
+        "Brooks, Ellis"
+      ],
+      "subjects": [
+        "neighborhoods",
+        "labor",
+        "family"
+      ],
+      "year": 1920,
+      "resource_type": "Audio",
+      "rights": "http://rightsstatements.org/vocab/InC/1.0/",
+      "file_checksum": "7f2daf9057f83ff8100f102ca07d1e6d",
+      "content_digest": "04ddb9cc8eb05db1fcdc2b5acf3f6debb265d43592568be3e46a4871cad157d0",
+      "collection": "Oral Histories",
+      "legacy_id": "56"
+    }
+  ]
+}

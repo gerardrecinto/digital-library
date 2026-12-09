@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Library: a Rails catalog and a verified legacy migration</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230b5cad%27/%3E%3C/svg%3E">
+<meta name="description" content="Rails 8 and PostgreSQL catalog with full-text search and facets, an idempotent legacy import with row-by-row verification, RSpec tests, GitLab and GitHub CI, and Kubernetes manifests.">
+<style>
+:root{--ink:#1b2430;--muted:#5b6573;--line:#d9dee5;--accent:#0b5cad;--ok:#17703a;--bad:#b3261e;--bg:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header.hero{background:#fff;border-bottom:1px solid var(--line);padding:44px 0 32px}
+h1{font-size:2rem;margin:0 0 8px}h2{margin:40px 0 8px}.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.btns a{display:inline-block;margin:12px 12px 0 0;padding:9px 16px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none}
+.btns a.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+code,pre{font:13.5px/1.5 ui-monospace,Menlo,monospace}pre{background:#0f1720;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+.cols{display:grid;grid-template-columns:230px 1fr;gap:28px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}.card h3{margin:0 0 2px;font-size:1rem}
+.meta{color:var(--muted);font-size:.9rem}.count{color:var(--muted);font-size:.85rem}
+ul.f{list-style:none;margin:0 0 12px;padding:0}ul.f button{background:none;border:0;padding:2px 0;color:var(--accent);cursor:pointer;font:inherit;text-align:left}
+ul.f button[aria-pressed=true]{font-weight:700}
+input[type=search]{width:100%;padding:9px 11px;border:1px solid #8a94a3;border-radius:6px;font:inherit}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:.95rem}th{background:#eef1f5}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.flow span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px}.flow i{color:var(--muted);font-style:normal}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>Digital Library</h1>
+  <p class="lead">A Rails 8 and PostgreSQL catalog with full-text search and facets, plus a legacy-to-new migration that proves every record arrived intact. Runs in tests, in Docker, and on Kubernetes manifests that validate.</p>
+  <div class="btns"><a href="https://github.com/gerardrecinto/digital-library">Source on GitHub</a><a class="alt" href="#demo">Try the catalog</a><a class="alt" href="#migration">See the migration check</a></div>
+</div></header>
+
+<main class="wrap">
+<h2 id="demo">Catalog demo</h2>
+<p class="meta">This page searches a static export of the real migrated data (<code>docs/data.json</code>, from <code>bin/rails docs:build</code>). The Rails app does the same query in PostgreSQL with <code>websearch_to_tsquery</code>. All records are invented.</p>
+<div class="cols">
+  <aside aria-label="Refine results" id="facets"></aside>
+  <section aria-live="polite">
+    <label for="q" class="meta">Search titles, creators, subjects. Quotes for a phrase, minus to exclude.</label>
+    <input id="q" type="search" placeholder='harbor, "fishing boats", fishing -ferry'>
+    <p id="summary"><strong></strong></p>
+    <div id="results"></div>
+  </section>
+</div>
+
+<h2 id="migration">Migration check</h2>
+<p>The old system's flat export lives in a <code>legacy.items</code> table. <code>legacy:import</code> cleans each row and loads it, <code>legacy:verify</code> then re-reads the database and compares it to the source. Run it twice and nothing duplicates.</p>
+<div class="flow"><span>legacy.items</span><i>normalize, reject, warn</i><span>works + collections</span><i>SHA-256 per record</i><span>verify against source</span></div>
+<table id="checks"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody></tbody></table>
+<p id="counts" class="meta"></p>
+<h3>Rejected rows (kept out on purpose)</h3><table id="rejected"><thead><tr><th>Legacy id</th><th>Item</th><th>Reason</th></tr></thead><tbody></tbody></table>
+<h3>Warnings (loaded, flagged)</h3><table id="warnings"><thead><tr><th>Legacy id</th><th>Warning</th></tr></thead><tbody></tbody></table>
+
+<h2>What is here</h2>
+<table>
+<tr><th>Area</th><th>Where</th></tr>
+<tr><td>Rails MVC app, PostgreSQL data model, check constraints, search trigger</td><td><code>app/</code>, <code>db/migrate/</code></td></tr>
+<tr><td>Search and facets (Blacklight-style, hand-built; not Blacklight or Solr)</td><td><code>CatalogController</code>, <code>Work.matching</code></td></tr>
+<tr><td>Migration with data-integrity verification, idempotent, dry run</td><td><code>app/services/legacy/</code>, <code>lib/tasks/legacy.rake</code></td></tr>
+<tr><td>RSpec suite: models, requests, importer, verifier, hostile input</td><td><code>spec/</code></td></tr>
+<tr><td>CI for GitLab and GitHub: lint, security scan, tests, manifest validation</td><td><code>.gitlab-ci.yml</code>, <code>.github/workflows/ci.yml</code></td></tr>
+<tr><td>Container image and Kubernetes manifests, migration Job as a pre-deploy hook</td><td><code>Dockerfile</code>, <code>k8s/</code></td></tr>
+</table>
+
+<h2>Run it</h2>
+<pre>git clone https://github.com/gerardrecinto/digital-library
+cd digital-library
+docker compose up      # prepares the database, loads and verifies the data, serves :3000</pre>
+<p class="meta">Needs Docker. Tests: <code>docker compose run --rm -e RAILS_ENV=test web bash -c "bin/rails db:create db:schema:load &amp;&amp; bundle exec rspec"</code></p>
+</main>
+<footer><div class="wrap">Built by Gerard Recinto. Synthetic data only. The GitLab pipeline is written but has not run on a GitLab instance; the GitHub workflow runs the same commands.</div></footer>
+
+<script>
+const state={q:"",f:{}};let data;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dec=w=>w.year==null?null:String(Math.floor(w.year/10)*10);
+const val={resource_type:w=>w.resource_type,collection:w=>w.collection,decade:dec};
+const label={resource_type:"Type",collection:"Collection",decade:"Decade"};
+function matchQ(w,q){
+  if(!q.trim())return true;
+  const hay=(w.title+" "+w.creators.join(" ")+" "+w.subjects.join(" ")).toLowerCase();
+  const phrases=[...q.matchAll(/"([^"]+)"/g)].map(m=>m[1].toLowerCase());
+  let rest=q.replace(/"[^"]+"/g," ").toLowerCase().split(/\s+/).filter(Boolean);
+  if(!phrases.every(p=>hay.includes(p)))return false;
+  const stem=t=>t.replace(/(ing|es|s)$/,"");
+  return rest.every(t=>{const neg=t.startsWith("-");const term=stem(neg?t.slice(1):t);if(!term)return true;const hit=hay.split(/\W+/).some(h=>stem(h)===term);return neg?!hit:hit;});
+}
+function filtered(except){return data.works.filter(w=>matchQ(w,state.q)&&Object.entries(state.f).every(([k,vs])=>k===except||!vs.length||vs.includes(val[k](w))));}
+function render(){
+  const res=filtered();
+  document.querySelector("#summary strong").textContent=res.length+" result"+(res.length===1?"":"s");
+  document.getElementById("results").innerHTML=res.slice(0,20).map(w=>`<article class="card"><h3>${esc(w.title)}</h3><div class="meta">${esc([w.creators.join("; "),w.year,w.resource_type,w.collection].filter(Boolean).join(" · "))}</div></article>`).join("")||"<p>No works match. Remove a filter or try fewer words.</p>";
+  const fac=document.getElementById("facets");fac.innerHTML="";
+  for(const k of Object.keys(val)){
+    const counts={};filtered(k).forEach(w=>{const v=val[k](w);if(v!=null)counts[v]=(counts[v]||0)+1;});
+    const items=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+    if(!items.length)continue;
+    const h=document.createElement("h3");h.textContent=label[k];h.className="meta";fac.appendChild(h);
+    const ul=document.createElement("ul");ul.className="f";
+    items.forEach(([v,n])=>{const on=(state.f[k]||[]).includes(v);const li=document.createElement("li");
+      li.innerHTML=`<button type="button" aria-pressed="${on}">${esc(k==="decade"?v+"s":v)}</button> <span class="count">(${n})</span>`;
+      li.firstChild.onclick=()=>{const a=state.f[k]=state.f[k]||[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render();};ul.appendChild(li);});
+    fac.appendChild(ul);
+  }
+}
+fetch("data.json").then(r=>r.json()).then(d=>{
+  data=d;render();
+  document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;render();});
+  document.querySelector("#checks tbody").innerHTML=d.checks.map(c=>`<tr><td>${esc(c.name)}</td><td class="${c.ok?"pass":"fail"}">${c.ok?"PASS":"FAIL"}</td></tr>`).join("");
+  const r=d.report;document.getElementById("counts").textContent=`${r.source_rows} source rows: ${r.migrated} migrated, ${r.rejected.length} rejected, ${r.warnings.length} warnings. Accounted for: ${r.accounted_for}.`;
+  document.querySelector("#rejected tbody").innerHTML=r.rejected.map(x=>`<tr><td>${esc(x.legacy_id)}</td><td>${esc(x.item_no)}</td><td>${esc(x.reason)}</td></tr>`).join("");
+  document.querySelector("#warnings tbody").innerHTML=r.warnings.map(x=>`<tr><td>${esc(x.legacy_id)}</td><td>${esc(x.warning)}</td></tr>`).join("");
+}).catch(()=>{document.getElementById("summary").textContent="Could not load data.json";});
+</script>
+</body>
+</html>

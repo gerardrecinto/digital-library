@@ -1,0 +1,37 @@
+# Run before a new version takes traffic (Argo CD PreSync hook, or kubectl apply and wait).
+# db:migrate is the schema change. legacy:import and legacy:verify are for the one-off
+# data move and fail the Job, and so the rollout, if anything does not reconcile.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: digital-library-migrate
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: migrate
+          image: registry.example.com/digital-library:latest
+          command: [ "bash", "-c", "bin/rails db:migrate" ]
+          env:
+            - name: RAILS_ENV
+              value: production
+            - name: SECRET_KEY_BASE
+              valueFrom:
+                secretKeyRef: { name: digital-library, key: secret-key-base }
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: digital-library, key: database-url }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ ALL ] }

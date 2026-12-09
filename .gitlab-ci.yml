@@ -1,0 +1,66 @@
+# Same checks as .github/workflows/ci.yml, for GitLab. Not run on a GitLab instance
+# from this repo: it is written to the GitLab CI syntax and the commands match the
+# GitHub run, which is the one that has been exercised.
+stages: [lint, test, build, deploy]
+
+default:
+  image: ruby:3.3
+
+.bundle: &bundle
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq libpq-dev libyaml-dev postgresql-client
+    - bundle config set path vendor/bundle
+    - bundle install --jobs 4
+  cache:
+    key: { files: [ Gemfile.lock ] }
+    paths: [ vendor/bundle ]
+
+lint:
+  stage: lint
+  <<: *bundle
+  script:
+    - bin/rubocop
+    - bin/brakeman --no-pager -q
+    - bin/bundler-audit
+
+rspec:
+  stage: test
+  <<: *bundle
+  services:
+    - postgres:17
+  variables:
+    POSTGRES_PASSWORD: postgres
+    DB_HOST: postgres
+    RAILS_ENV: test
+  script:
+    - bin/rails db:create db:schema:load
+    - bundle exec rspec
+    - bin/rails db:seed legacy:import legacy:verify
+
+manifests:
+  stage: test
+  image: { name: ghcr.io/yannh/kubeconform:latest-alpine, entrypoint: [ "" ] }
+  script:
+    - /kubeconform -strict -summary -ignore-missing-schemas k8s/deployment.yaml k8s/migrate-job.yaml
+
+image:
+  stage: build
+  image: docker:27
+  services: [ "docker:27-dind" ]
+  script:
+    - docker build --target prod -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy:
+  stage: deploy
+  image: { name: bitnami/kubectl:latest, entrypoint: [ "" ] }
+  script:
+    - cd k8s && kubectl kustomize . | sed "s#registry.example.com/digital-library:latest#$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA#" | kubectl apply -f -
+    - kubectl rollout status deployment/digital-library --timeout=120s
+  environment: production
+  when: manual
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

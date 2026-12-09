@@ -1,0 +1,18 @@
+<% content_for :title, "#{@work.title} - Digital Library" %>
+<main style="grid-template-columns:1fr">
+  <section id="content">
+    <p><a href="<%= catalog_path %>">Back to results</a></p>
+    <h1><%= @work.title %></h1>
+    <dl>
+      <dt>Identifier</dt><dd><%= @work.identifier %></dd>
+      <% if @work.creators.any? %><dt>Creators</dt><dd><%= @work.creators.join("; ") %></dd><% end %>
+      <% if @work.year %><dt>Year</dt><dd><%= @work.year %></dd><% end %>
+      <dt>Type</dt><dd><%= @work.resource_type %></dd>
+      <% if @work.collection %><dt>Collection</dt><dd><%= link_to @work.collection.name, catalog_path(f: { collection: [ @work.collection.name ] }) %></dd><% end %>
+      <% if @work.subjects.any? %><dt>Subjects</dt><dd><%= @work.subjects.join(", ") %></dd><% end %>
+      <% if @work.rights %><dt>Rights</dt><dd><%= rights_label(@work.rights) %></dd><% end %>
+      <% if @work.file_checksum %><dt>File MD5</dt><dd><code><%= @work.file_checksum %></code></dd><% end %>
+      <dt>Migration</dt><dd>Legacy record #<%= @work.legacy_id %>, <%= @work.digest_matches? ? "digest verified" : "digest MISMATCH" %></dd>
+    </dl>
+  </section>
+</main>

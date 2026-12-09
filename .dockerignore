@@ -1,0 +1,9 @@
+.git
+log/*
+tmp/*
+node_modules
+*.md
+coverage
+config/master.key
+config/*.key
+.env*
